@@ -6,6 +6,7 @@ const userRoutes = require('./routes/userRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 const companyRoutes = require('./routes/companyRoutes');
 const offerRoutes = require('./routes/offerRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use('/api/profiles', profileRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/companies', companyRoutes);
 app.use('/api/offers', offerRoutes);
+app.use('/api/applications', applicationRoutes);
 
 (async () => {
     try {

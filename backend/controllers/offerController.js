@@ -1,6 +1,6 @@
 const InternshipOffer = require('../models/offerModel');
 const Company = require('../models/companyModel');
-
+const Application = require('../models/applicationModel');
 // POST /api/offers (company)
 const createOffer = async (req, res) => {
     try {
@@ -137,7 +137,10 @@ const deleteOffer = async (req, res) => {
         if (offer.company.owner.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
             return res.status(403).json({ message: "Action interdite : cette offre n'est pas a vous" });
         }
-
+        await Application.updateMany(
+            { offer: req.params.id },
+            { status: 'cancelled' }
+        );
         await InternshipOffer.findByIdAndDelete(req.params.id);
         res.status(200).json({ message: 'Offre supprimee avec succes', id: req.params.id });
     } catch (err) {
