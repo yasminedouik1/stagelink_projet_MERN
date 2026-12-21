@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
 const profileRoutes = require('./routes/profileRoutes');
+const companyRoutes = require('./routes/companyRoutes');
 
 dotenv.config();
 
@@ -17,9 +18,9 @@ app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'OK', projet: 'StageLink' });
 });
 
-// Montage des routeurs
 app.use('/api/profiles', profileRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/companies', companyRoutes);
 
 (async () => {
     try {

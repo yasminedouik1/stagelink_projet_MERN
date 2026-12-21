@@ -42,7 +42,12 @@ const studentOnly = (req, res, next) => {
     }
     return res.status(403).json({ message: 'Acces refuse : reserve aux etudiants' });
 };
-
+const companyOnly = (req, res, next) => {
+    if (req.user && req.user.role === 'company') {
+        return next();
+    }
+    return res.status(403).json({ message: 'Acces refuse : reserve aux entreprises' });
+};
 const companyOrAdmin = (req, res, next) => {
     if (req.user && (req.user.role === 'company' || req.user.role === 'admin')) {
         return next();
@@ -50,4 +55,4 @@ const companyOrAdmin = (req, res, next) => {
     return res.status(403).json({ message: 'Acces refuse : reserve aux entreprises' });
 };
 
-module.exports = { protect, adminOnly, studentOnly, companyOrAdmin };
+module.exports = { protect, adminOnly, studentOnly, companyOnly, companyOrAdmin };
