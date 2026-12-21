@@ -3,6 +3,7 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Montage des routeurs
+app.use('/api/profiles', profileRoutes);
 app.use('/api/users', userRoutes);
 
 (async () => {
