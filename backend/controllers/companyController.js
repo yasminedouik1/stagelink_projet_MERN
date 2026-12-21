@@ -1,5 +1,5 @@
 const Company = require('../models/companyModel');
-
+const InternshipOffer = require('../models/offerModel');
 // POST /api/companies 
 const createCompany = async (req, res) => {
     try {
@@ -112,7 +112,10 @@ const deleteCompany = async (req, res) => {
         if (company.owner.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
             return res.status(403).json({ message: "Action interdite : vous n'etes pas le proprietaire" });
         }
-
+        const offer = await InternshipOffer.findOne({ company: req.params.id });
+        if (offer) {
+            return res.status(400).json({ message: 'Impossible de supprimer une entreprise ayant des offres publiees' });
+        }
         await Company.findByIdAndDelete(req.params.id);
         res.status(200).json({ message: 'Entreprise supprimee avec succes', id: req.params.id });
     } catch (err) {
@@ -122,6 +125,8 @@ const deleteCompany = async (req, res) => {
         res.status(500).json({ message: err.message });
     }
 };
+
+
 
 module.exports = {
     createCompany,
